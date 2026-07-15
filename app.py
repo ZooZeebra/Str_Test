@@ -19,11 +19,6 @@ def get_df():
             st.info("Файл загружен")
             df = pd.read_csv(upl_file)
             with st.expander("DF"):
-                category = st.selectbox(
-                    "Выберите категорию",
-                    df["category"].unique()
-                )
-                st.session_state["category"] = category
                 st.dataframe(df)
             st.session_state["df"] = df
     else:
@@ -31,3 +26,19 @@ def get_df():
     return df
 
 df = get_df()
+
+def selectbox_by_category(df):
+    values = ["all", *df.category.unique()]
+
+    selected_category = st.selectbox(
+        "Укажите категорию: ", 
+        values,
+        index= values.index(st.session_state["selected_category"]) 
+            if 'selected_category' in st.session_state 
+            else 0
+    )
+
+    st.session_state["selected_category"] = selected_category
+    return selected_category
+
+selected_category = selectbox_by_category(df)
